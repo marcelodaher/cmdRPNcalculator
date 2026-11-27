@@ -17,21 +17,26 @@ $ python3 rpnCalculator.py
 
 ## Use
 
-One or more tokens per line, postfix order:
+One or more tokens per line, postfix order. The stack prints vertically, top value on the last line:
 
 ```
 >> 3
 3
 >> 4
-4 3
+4
+3
 >> +
 7
 >> 2 8 ^
-256 7
+256
+7
 >> deg
-DEG 256 7
+DEG 256
+7
 >> 30 sin
-DEG 0.5 256 7
+DEG 0.5
+256
+7
 ```
 
 Operators: `+ - * / ^ ** sqrt ln log exp inv chs sin cos tan asin acos atan`, constants `pi e`.

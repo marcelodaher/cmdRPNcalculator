@@ -61,6 +61,10 @@ class EngineTest(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertIn("7", out.stdout)
 
+    def test_vertical_top_last(self):
+        self.assertEqual(str(self.eval("3", "4")), "3\n4")
+        self.assertEqual(str(self.eval(*map(str, range(1, 7)))), "+2\n3\n4\n5\n6")
+
 
 if __name__ == '__main__':
     unittest.main()

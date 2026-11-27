@@ -13,11 +13,13 @@ class CalculatorQueue:
         self.q = []
 
     def __str__(self):
-        """Show the top four values, deepest last."""
+        """Show the top four values vertically, top of stack on the last line."""
         if self.empty():
             return "(empty)"
-        shown = " ".join(fmt(v) for v in reversed(self.q[-4:]))
-        return shown + (f"   +{len(self.q) - 4}" if len(self.q) > 4 else "")
+        rows = [fmt(v) for v in self.q[-4:]]
+        if len(self.q) > 4:
+            rows.insert(0, f"+{len(self.q) - 4}")
+        return "\n".join(rows)
 
     def push(self, number):
         """Method to add elements to the top of the stack"""

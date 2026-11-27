@@ -61,9 +61,10 @@ class CalculatorLoop(cmd.Cmd):
             self.stack.push(b)
 
     def do_stack(self, line):
-        """Print the whole stack, top first"""
-        rows = (f"{i:>2}: {calculatorQueue.fmt(v)}"
-                for i, v in enumerate(reversed(self.stack.q)))
+        """Print the whole stack vertically, top (1) on the last line"""
+        n = len(self.stack.q)
+        rows = (f"{n - i:>2}: {calculatorQueue.fmt(v)}"
+                for i, v in enumerate(self.stack.q))
         print("\n".join(rows) or "(empty)")
 
     def do_deg(self, line):
