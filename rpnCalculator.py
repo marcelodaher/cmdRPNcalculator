@@ -2,4 +2,14 @@
 """Entry point for the RPN calculator."""
 import calculatorLoop
 
-calculatorLoop.CalculatorLoop().cmdloop()
+
+def main():
+    """Run the loop; Ctrl+C at the prompt exits cleanly instead of tracebacking."""
+    try:
+        calculatorLoop.CalculatorLoop().cmdloop()
+    except KeyboardInterrupt:
+        print()
+
+
+if __name__ == "__main__":
+    main()
